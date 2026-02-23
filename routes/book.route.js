@@ -1,0 +1,13 @@
+const express = require('express');
+const router = express.Router();
+const bookController = require('../controllers/book.controller');
+
+router.get('/', bookController.getAllBooks);
+router.get('/:id', bookController.getBookById);
+router.post('/', bookController.addBook);
+router.put('/:id', bookController.updateBook);
+router.patch('/borrow/:id', bookController.borrowBook);
+router.delete('/:id', bookController.deleteBook);
+router.patch('/return/:id', bookController.returnBook);
+
+module.exports = router;
